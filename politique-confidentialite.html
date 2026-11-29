@@ -76,12 +76,12 @@ main { flex: 1 0 auto; }
 		<article>
 			<p class="surtitre">Confidentialité</p>
 			<h1>Politique de confidentialité et conditions d'utilisation</h1>
-			<p class="maj">baseballlineup.ca — Dernière mise à jour : 29 novembre 2026 · Version 2.5</p>
+			<p class="maj">baseballlineup.ca — Dernière mise à jour : 29 novembre 2026 · Version 2.6</p>
 
 			<section>
 				<h2>1. Qui sommes-nous</h2>
-				<p>baseballlineup.ca est une application web de gestion d'équipes de baseball mineur, développée et exploitée au Québec, Canada. Elle comprend l'application des coachs et la <strong>page de l'équipe</strong> destinée aux familles (horaire, présences, chat, fichiers), ouverte par le lien que le coach leur transmet.</p>
-				<p><strong>Responsable de la protection des renseignements personnels</strong> : le fondateur et exploitant de baseballlineup.ca. Pour toute question ou demande, écrivez-lui par le <a href="/contact.html?sujet=confidentialite">formulaire de contact</a> (sujet « Mes données »).</p>
+				<p>baseballlineup.ca est une application web de gestion d'équipes de baseball mineur, développée et exploitée au Québec, Canada. Elle comprend l'application des coachs et la <strong>page de l'équipe</strong> destinée aux familles (horaire, présences, lineup, chat, fiche d'urgence), ouverte par le lien que le coach leur transmet, dans un navigateur ou dans l'app BaseballLineup.</p>
+				<p><strong>Responsable de la protection des renseignements personnels</strong> : Martin Tessier, fondateur et exploitant de baseballlineup.ca. Pour toute question ou demande, écrivez-lui par le <a href="/contact.html?sujet=confidentialite">formulaire de contact</a> (sujet « Mes données »). Comment nous encadrons ces renseignements (rôles, conservation, plaintes, incidents) : <a href="https://app.baseballlineup.ca/gouvernance">politique de gouvernance</a>.</p>
 			</section>
 
 			<section>
@@ -97,7 +97,7 @@ main { flex: 1 0 auto; }
 				</ul>
 				<p class="etiquette">À propos des adultes qui utilisent la page de l'équipe (parents, coachs) :</p>
 				<ul>
-					<li>Le <strong>prénom</strong> seulement (aucun courriel ni téléphone n'est demandé aux parents) et les enfants suivis</li>
+					<li>Le <strong>prénom</strong> et les enfants suivis ; le <strong>courriel</strong> seulement si le coach vous invite par courriel ou si vous l'ajoutez vous-même ; des <strong>numéros de téléphone</strong> seulement dans la fiche d'urgence (les contacts d'urgence de l'enfant)</li>
 					<li>Les consentements donnés (politique, photos) et leur date</li>
 					<li>Pour chaque appareil : un identifiant aléatoire (conservé chiffré par hachage), le type de navigateur, la date de la dernière visite et, si activé, l'abonnement aux notifications</li>
 					<li>Les réponses de présence aux matchs et pratiques (et qui a répondu)</li>
@@ -133,6 +133,7 @@ main { flex: 1 0 auto; }
 					<li>Écrire aux coachs : avis liés au service (début de saison, changement important) et, seulement à ceux qui l'ont accepté, les nouvelles de BaseballLineup quelques fois par année, avec un désabonnement en un clic</li>
 				</ul>
 				<p>Aucune publicité, aucune revente, aucun profilage.</p>
+				<p><strong>Aucune décision automatisée</strong> : le lineup (positions, banc, ordre au bâton) est <em>proposé</em> par un algorithme à partir des présences, des positions et des évaluations ; le coach le vérifie, le modifie au besoin et décide de le publier. Un parent peut demander au coach, ou à nous, comment une proposition a été faite.</p>
 			</section>
 
 			<section>
@@ -143,15 +144,19 @@ main { flex: 1 0 auto; }
 					<li><strong>Vercel</strong> — hébergement de l'application (serveurs à Montréal, Canada) et de ce site, pages distribuées par son réseau mondial ; entreprise américaine</li>
 					<li><strong>Cloudflare R2</strong> — photos et fichiers (Est de l'Amérique du Nord), dans un espace privé</li>
 					<li><strong>Amazon Web Services (Amazon SES)</strong> — envoi des courriels aux coachs, comme les codes de vérification (Canada)</li>
-					<li><strong>Resend</strong> — avis internes envoyés à l'administrateur de BaseballLineup et messages de ce site (États-Unis)</li>
-					<li><strong>Anthropic</strong> — assistance par intelligence artificielle, seulement si l'équipe l'utilise : les renseignements nécessaires à la demande (par exemple prénoms, positions et évaluations) sont transmis pour produire la réponse (États-Unis)</li>
-					<li>Les services de notification d'Apple, Google ou Mozilla, selon le téléphone, acheminent les notifications ; leur contenu est chiffré de bout en bout</li>
+					<li><strong>Resend</strong> — avis internes et copie de sécurité chiffrée envoyés à l'administrateur de BaseballLineup, et messages de ce site (États-Unis)</li>
+					<li><strong>GitHub</strong> — fabrique chaque nuit la copie de sécurité chiffrée de la base (États-Unis) ; elle ne contient jamais les fiches d'urgence</li>
+					<li><strong>Cloudflare Turnstile</strong> — vérification anti-robot à la création d'un compte de coach</li>
+					<li><strong>Anthropic</strong> — assistance par intelligence artificielle, seulement si le coach l'utilise (États-Unis), avec le minimum : pour le rapport de fin de saison, le <strong>prénom</strong> du joueur, les faits de sa saison et la note du coach ; pour une demande de lineup, le nom court (« Léo B. »), le numéro et les cotes ; pour l'iArbitre, la question seulement. Jamais les fiches d'urgence. Anthropic ne s'en sert pas pour entraîner ses modèles</li>
+					<li>Les services de notification d'Apple, Google ou Mozilla, selon le téléphone, acheminent les avis. Dans un navigateur, leur contenu est chiffré de bout en bout ; dans l'app iPhone, Apple transmet le texte de l'avis (par exemple le prénom d'un enfant, l'heure d'un match ou le début d'un message du chat), jamais de contenu médical</li>
 				</ul>
 				<p class="etiquette">Mesures de protection :</p>
 				<ul>
 					<li>Communications chiffrées (HTTPS) ; accès aux données limité à chaque équipe</li>
 					<li>Identifiants d'appareil et codes de vérification conservés uniquement sous forme hachée</li>
 					<li>Photos et fichiers dans un espace privé, accessibles seulement par des liens temporaires</li>
+					<li>Une <strong>évaluation des facteurs relatifs à la vie privée</strong> a été faite pour la fiche d'urgence et pour les communications hors du Québec</li>
+					<li>En cas d'<strong>incident de confidentialité</strong> présentant un risque de préjudice sérieux, nous avisons la Commission d'accès à l'information et les personnes concernées ; chaque incident est inscrit à un registre</li>
 				</ul>
 			</section>
 
@@ -161,14 +166,17 @@ main { flex: 1 0 auto; }
 				<ul>
 					<li><strong>Accéder</strong> aux renseignements vous concernant et les <strong>corriger</strong></li>
 					<li><strong>Retirer votre consentement</strong> et <strong>faire supprimer</strong> vos données</li>
+					<li><strong>Obtenir vos données</strong> dans un format courant (portabilité)</li>
 				</ul>
 				<p>Sur la page de l'équipe, vous le faites vous-même, dans <strong>Plus → Mon profil</strong> :</p>
 				<ul>
 					<li>Changer votre prénom, vos enfants suivis ou votre consentement photos</li>
 					<li><strong>Quitter l'équipe et supprimer mes données</strong> : votre fiche, vos enfants suivis, vos appareils, votre fil privé et vos photos sont supprimés immédiatement ; vos messages dans le chat de l'équipe restent, sans votre nom (« Ancien membre »)</li>
 					<li>Supprimer vos propres messages à tout moment</li>
+					<li><strong>Télécharger mes données</strong> : un fichier (JSON) avec votre profil, vos enfants suivis, vos réponses, vos messages et la fiche d'urgence de vos enfants</li>
 				</ul>
-				<p>Pour toute autre demande (coachs, données d'un joueur), utilisez le <a href="/contact.html?sujet=confidentialite">formulaire de contact</a>.</p>
+				<p>Pour toute autre demande (coachs, données d'un joueur), utilisez le <a href="/contact.html?sujet=confidentialite">formulaire de contact</a>. Nous répondons <strong>dans les 30 jours</strong>.</p>
+				<p>Si vous n'êtes pas satisfait de notre réponse, vous pouvez vous adresser à la <strong>Commission d'accès à l'information du Québec</strong> (cai.gouv.qc.ca).</p>
 			</section>
 
 			<section>
@@ -181,6 +189,7 @@ main { flex: 1 0 auto; }
 					<li>Codes de vérification : valides 15 minutes, effacés après une journée</li>
 					<li>Questions posées à L'iArbitre (assistant sur le règlement) et l'avis « Cette réponse a été utile ? » : conservés 12 mois pour améliorer les réponses, puis effacés</li>
 					<li>Compte de coach : conservé tant qu'il est actif ; à sa suppression, les données associées sont supprimées dans un délai de 30 jours</li>
+					<li><strong>Copies de sécurité</strong> (chiffrées) : quotidiennes gardées 30 jours, mensuelles gardées 12 mois ; une donnée effacée disparaît des copies à ce rythme. Les fiches d'urgence n'y sont jamais copiées</li>
 					<li>Nom et courriel des coachs (liste de contacts) : conservés pour les avis liés au service et, si la personne l'a accepté, les nouvelles, même après la fin d'une saison ou la suppression d'une équipe ; retirés sur simple demande</li>
 				</ul>
 			</section>
