@@ -182,6 +182,8 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 .mini div { border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; padding: 16px; }
 .mini b { display: block; font: 700 15px var(--titre); }
 .mini span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: #b9cbc0; }
+.mini .large { grid-column: 1 / -1; }
+.parents .bientot { margin-top: 18px; font-size: 13.5px; font-weight: 600; color: #b9cbc0; }
 .parents .note { margin-top: 26px; font-weight: 500; font-size: 14px; color: #9fc9b4; }
 .parents .telephone { display: flex; justify-content: center; }
 
@@ -309,7 +311,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 		<div>
 			<p class="surtitre" data-en="For youth baseball coaches · 7U to 21U">Pour les coachs de baseball mineur · 7U à 21U</p>
 			<h1 data-en="Less paperwork.<em>More baseball.</em>">Moins de gestion.<em>Plus de baseball.</em></h1>
-			<p class="chapeau" data-en="Lineups, game sheets, practices, parents and stats: in a few taps, on your phone.">Lineup, feuille de match, pratiques, parents et stats : en quelques clics, sur votre téléphone.</p>
+			<p class="chapeau" data-en="Lineups, game sheets, practices, parents and stats: prepared on your computer, followed on your phone.">Lineup, feuille de match, pratiques, parents et stats : préparés sur l'ordinateur, suivis sur le téléphone.</p>
 			<div class="boutons">
 				<a class="btn principal" href="{{APP}}/connexion?creer" data-en="Create my team →">Créer mon équipe →</a>
 			</div>
@@ -379,7 +381,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 		<div class="marqueur"><span></span><i></i></div>
 		<p class="surtitre" data-en="Features">Fonctionnalités</p>
 		<h2 data-en="Five tools, one place.">Cinq outils, un seul endroit.</h2>
-		<p class="intro" data-en="Five tools built for the reality of youth baseball. Everything works on your phone.">Cinq outils pensés pour la réalité du baseball mineur. Tout se fait sur le téléphone.</p>
+		<p class="intro" data-en="Five tools built for the reality of youth baseball. Prepare on your computer, follow everything on your phone.">Cinq outils pensés pour la réalité du baseball mineur. On prépare sur l'ordinateur, on suit tout sur le téléphone.</p>
 
 		<div class="outil">
 			<div class="texte">
@@ -494,8 +496,10 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 				<div><b data-en="Schedule">Horaire</b><span data-en="Games, practices, arrival time">Matchs, pratiques, heure d'arrivée</span></div>
 				<div><b data-en="Attendance">Présences</b><span data-en="One tap: in or out">Un geste : présent ou absent</span></div>
 				<div><b>Lineup</b><span data-en="30 min before the game, if you want">30 min avant le match, si vous le voulez</span></div>
-				<div><b data-en="Team chat">Chat d'équipe</b><span data-en="Messages, photos, files">Messages, photos, fichiers</span></div>
+				<div><b data-en="Team chat">Chat d'équipe</b><span data-en="Messages and photos">Messages et photos</span></div>
+				<div class="large"><b data-en="Your child's season">La saison de votre enfant</b><span data-en="Positions played, innings, attendance: fair play, in numbers.">Positions jouées, manches, présences : l'équité, en chiffres.</span></div>
 			</div>
+			<p class="bientot" data-en="iOS and Android app: coming soon.">App iOS et Android : bientôt disponible.</p>
 		</div>
 		<div class="telephone">{{ECRAN_7}}</div>
 	</div>
@@ -535,7 +539,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 		<div>
 			<details><summary data-en="Does it work with my league?<span>+</span>">Ma ligue est-elle compatible ?<span>+</span></summary><p data-en="If your league publishes its schedule online, you can import it when you create your team: games, tournaments and playoffs. Otherwise, you add your games yourself in a few minutes.">Si votre ligue publie son calendrier en ligne, vous pouvez l'importer en créant votre équipe : matchs, tournois et séries. Sinon, vous ajoutez vos matchs vous-même, en quelques minutes.</p></details>
 			<details><summary data-en="Can my assistant coaches use it?<span>+</span>">Mes adjoints peuvent-ils y accéder ?<span>+</span></summary><p data-en="Yes. Invite them by email: each one gets their own access, on their own phone. An assistant who doesn't want to use the app can still be listed on the game sheet.">Oui. Invitez-les par courriel : chacun a son propre accès, sur son téléphone. Un adjoint qui ne veut pas utiliser l'application peut quand même figurer sur la feuille de match.</p></details>
-			<details><summary data-en="Do parents need to install an app?<span>+</span>">Les parents doivent-ils installer une application ?<span>+</span></summary><p data-en="No. They get a link that opens in their browser, with the team password. No account to create. They can add it to their home screen if they wish.">Non. Ils reçoivent un lien qui s'ouvre dans leur navigateur, avec le mot de passe de l'équipe. Aucun compte à créer. Ils peuvent l'ajouter à leur écran d'accueil s'ils le souhaitent.</p></details>
+			<details><summary data-en="Do parents need to install an app?<span>+</span>">Les parents doivent-ils installer une application ?<span>+</span></summary><p data-en="No. They get a link that opens in their browser, with the team password. No account to create. They can add it to their home screen if they wish. An iOS and Android app is coming soon.">Non. Ils reçoivent un lien qui s'ouvre dans leur navigateur, avec le mot de passe de l'équipe. Aucun compte à créer. Ils peuvent l'ajouter à leur écran d'accueil s'ils le souhaitent. Une app iOS et Android arrive bientôt.</p></details>
 			<details><summary data-en="Where is my data stored?<span>+</span>">Où sont mes données ?<span>+</span></summary><p data-en="Your team's data is visible only to your coaches. Other families only see your child's first name and initial, and the team chat is deleted 30 days after the end of the season. The data is securely hosted in Canada (Montréal).">Les données de votre équipe ne sont visibles que par vos entraîneurs. Les autres familles ne voient que le prénom et l'initiale de votre enfant, et le chat d'équipe est effacé 30 jours après la fin de la saison. Les données sont hébergées de façon sécurisée au Canada (Montréal).</p></details>
 		</div>
 	</div>
