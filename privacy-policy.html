@@ -76,12 +76,12 @@ main { flex: 1 0 auto; }
 		<article>
 			<p class="surtitre">Privacy</p>
 			<h1>Privacy policy and terms of use</h1>
-			<p class="maj">baseballlineup.ca — Last updated: November 29, 2026 · Version 2.5</p>
+			<p class="maj">baseballlineup.ca — Last updated: November 29, 2026 · Version 2.6</p>
 
 			<section>
 				<h2>1. Who we are</h2>
-				<p>baseballlineup.ca is a web application for managing youth baseball teams, developed and operated in Québec, Canada. It includes the coaches' app and the <strong>team page</strong> for families (schedule, attendance, chat, files), opened through the link the coach sends them.</p>
-				<p><strong>Person in charge of the protection of personal information</strong>: the founder and operator of baseballlineup.ca. For any question or request, write through the <a href="/contact.html?sujet=confidentialite&amp;lang=en">contact form</a> (subject “My data”).</p>
+				<p>baseballlineup.ca is a web application for managing youth baseball teams, developed and operated in Québec, Canada. It includes the coaches' app and the <strong>team page</strong> for families (schedule, attendance, lineup, chat, emergency form), opened through the link the coach sends them, in a browser or in the BaseballLineup app.</p>
+				<p><strong>Person in charge of the protection of personal information</strong>: Martin Tessier, founder and operator of baseballlineup.ca. For any question or request, write through the <a href="/contact.html?sujet=confidentialite&amp;lang=en">contact form</a> (subject “My data”). How we govern this information (roles, retention, complaints, incidents): <a href="https://app.baseballlineup.ca/gouvernance">governance policy</a> (in French).</p>
 			</section>
 
 			<section>
@@ -97,7 +97,7 @@ main { flex: 1 0 auto; }
 				</ul>
 				<p class="etiquette">About adults who use the team page (parents, coaches):</p>
 				<ul>
-					<li>The <strong>first name</strong> only (no email or phone number is asked of parents) and the children they follow</li>
+					<li>The <strong>first name</strong> and the children they follow; the <strong>email</strong> only if the coach invites you by email or you add it yourself; <strong>phone numbers</strong> only in the emergency form (the child's emergency contacts)</li>
 					<li>The consents given (policy, photos) and their date</li>
 					<li>For each device: a random identifier (stored hashed), the browser type, the date of the last visit and, if enabled, the notification subscription</li>
 					<li>Attendance replies for games and practices (and who replied)</li>
@@ -133,6 +133,7 @@ main { flex: 1 0 auto; }
 					<li>Emailing coaches: service notices (season start, important changes) and, only to those who agreed, BaseballLineup news a few times a year, with one-click unsubscribe</li>
 				</ul>
 				<p>No advertising, no resale, no profiling.</p>
+				<p><strong>No automated decision</strong>: the lineup (positions, bench, batting order) is <em>proposed</em> by an algorithm based on attendance, positions and evaluations; the coach reviews it, changes it if needed and decides to publish it. A parent can ask the coach, or us, how a proposal was made.</p>
 			</section>
 
 			<section>
@@ -143,15 +144,19 @@ main { flex: 1 0 auto; }
 					<li><strong>Vercel</strong> — hosting of the app (servers in Montréal, Canada) and this website, with pages delivered by its global network; US company</li>
 					<li><strong>Cloudflare R2</strong> — photos and files (Eastern North America), in private storage</li>
 					<li><strong>Amazon Web Services (Amazon SES)</strong> — sending emails to coaches, such as verification codes (Canada)</li>
-					<li><strong>Resend</strong> — internal notices sent to the BaseballLineup administrator and messages from this website (United States)</li>
-					<li><strong>Anthropic</strong> — artificial intelligence assistance, only if the team uses it: the information needed for the request (for example first names, positions and evaluations) is sent to produce the answer (United States)</li>
-					<li>Apple, Google or Mozilla notification services, depending on the phone, deliver notifications; their content is end-to-end encrypted</li>
+					<li><strong>Resend</strong> — internal notices and an encrypted backup copy sent to the BaseballLineup administrator, and messages from this website (United States)</li>
+					<li><strong>GitHub</strong> — builds the encrypted nightly backup of the database (United States); it never contains emergency forms</li>
+					<li><strong>Cloudflare Turnstile</strong> — anti-bot check when a coach account is created</li>
+					<li><strong>Anthropic</strong> — artificial intelligence assistance, only if the coach uses it (United States), with the minimum: for the end-of-season report, the player's <strong>first name</strong>, the facts of their season and the coach's note; for a lineup request, the short name (“Leo B.”), number and ratings; for the iArbitre, the question only. Never emergency forms. Anthropic does not use it to train its models</li>
+					<li>Apple, Google or Mozilla notification services, depending on the phone, deliver notifications. In a browser, their content is end-to-end encrypted; in the iPhone app, Apple carries the text of the notification (for example a child's first name, a game time or the start of a chat message), never medical content</li>
 				</ul>
 				<p class="etiquette">Safeguards:</p>
 				<ul>
 					<li>Encrypted communications (HTTPS); data access restricted to each team</li>
 					<li>Device identifiers and verification codes stored only in hashed form</li>
 					<li>Photos and files in private storage, accessible only through temporary links</li>
+					<li>A <strong>privacy impact assessment</strong> was done for the emergency form and for communications outside Québec</li>
+					<li>In case of a <strong>confidentiality incident</strong> with a risk of serious injury, we notify the Commission d'accès à l'information and the people concerned; every incident is recorded in a register</li>
 				</ul>
 			</section>
 
@@ -161,14 +166,17 @@ main { flex: 1 0 auto; }
 				<ul>
 					<li><strong>Access</strong> the information about you and <strong>correct</strong> it</li>
 					<li><strong>Withdraw your consent</strong> and <strong>have your data deleted</strong></li>
+					<li><strong>Get your data</strong> in a common format (portability)</li>
 				</ul>
 				<p>On the team page, you do it yourself, in <strong>Plus → Mon profil</strong> (More → My profile):</p>
 				<ul>
 					<li>Change your first name, the children you follow or your photo consent</li>
 					<li><strong>Leave the team and delete my data</strong>: your profile, the children you follow, your devices, your private thread and your photos are deleted immediately; your messages in the team chat remain, without your name (“Former member”)</li>
 					<li>Delete your own messages at any time</li>
+					<li><strong>Download my data</strong>: a file (JSON) with your profile, the children you follow, your answers, your messages and your children's emergency form</li>
 				</ul>
-				<p>For any other request (coaches, a player's data), use the <a href="/contact.html?sujet=confidentialite&amp;lang=en">contact form</a>.</p>
+				<p>For any other request (coaches, a player's data), use the <a href="/contact.html?sujet=confidentialite&amp;lang=en">contact form</a>. We answer <strong>within 30 days</strong>.</p>
+				<p>If you are not satisfied with our answer, you can contact the <strong>Commission d'accès à l'information du Québec</strong> (cai.gouv.qc.ca).</p>
 			</section>
 
 			<section>
@@ -181,6 +189,7 @@ main { flex: 1 0 auto; }
 					<li>Verification codes: valid 15 minutes, deleted after one day</li>
 					<li>Questions asked to L'iArbitre (the rulebook assistant) and the "Was this answer helpful?" feedback: kept 12 months to improve answers, then deleted</li>
 					<li>Coach account: kept while active; when deleted, the associated data is deleted within 30 days</li>
+					<li><strong>Backup copies</strong> (encrypted): daily copies kept 30 days, monthly copies kept 12 months; deleted data disappears from the copies at that pace. Emergency forms are never copied</li>
 					<li>Coaches' names and emails (contact list): kept for service notices and, if the person agreed, news, even after a season ends or a team is deleted; removed on simple request</li>
 				</ul>
 			</section>
