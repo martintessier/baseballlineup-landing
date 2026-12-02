@@ -5,6 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
+// Bascule (Martin, 2 dec. 2026) : la v2 est LE site. Les pages sortent a la racine du depot (www.baseballlineup.ca/),
+// les videos sont dans /video ; v2/ ne garde que les sources (gabarits, ecrans, ce script).
+const RACINE = path.resolve(ICI, '..');
 const APP = process.env.APP ?? 'https://app.baseballlineup.ca';
 // Memes traces que ONGLETS dans v2/src/routes/presences/[jeton]/+page.svelte (app).
 const ONGLETS = [
@@ -137,12 +140,12 @@ const pageEn = versAnglais(page.split('{{TETE}}').join(tete('en'))).replace('<ht
 page = page.split('{{TETE}}').join(tete('fr'));
 for (const [nom, p] of [['index.html', page], ['en.html', pageEn]]) {
 	if (/\{\{[A-Z_0-9]+\}\}/.test(p)) throw new Error(`marqueur non remplace (${nom}) : ` + p.match(/\{\{[A-Z_0-9]+\}\}/)[0]);
-	fs.writeFileSync(path.join(ICI, nom), p);
+	fs.writeFileSync(path.join(RACINE, nom), p);
 }
-console.log(`v2/en.html : ${Math.round(pageEn.length / 1024)} Ko`);
+console.log(`en.html : ${Math.round(pageEn.length / 1024)} Ko`);
 // Garde-fou : les temoignages de maquette ne doivent pas partir a la bascule.
 if (page.includes('TEMOIGNAGES_FICTIFS')) console.warn('⚠ Témoignages FICTIFS dans la page : à remplacer par de vrais témoignages avant la bascule.');
-console.log(`v2/index.html : ${Math.round(page.length / 1024)} Ko (app : ${APP})`);
+console.log(`index.html : ${Math.round(page.length / 1024)} Ko (app : ${APP})`);
 
 // Page des capsules video (capsules.html) : _capsules.html + la liste ci-dessous (memes titres que l'app v2,
 // src/lib/decouvrir/capsules.ts). Fichiers dans video/capsules/<id>.mp4|jpg|vtt (Documentation/demo/capsules de l'app).
@@ -171,8 +174,8 @@ const blocs = CAPSULES.map(([id, s, fr, en, dfr, den, sEn], i) => {
 ` +
 		`		</article>`;
 }).join('\n');
-for (const [id] of [['00-saison'], ...CAPSULES]) for (const dossier of ['capsules', 'capsules-en']) for (const ext of ['mp4', 'jpg', 'vtt']) if (!fs.existsSync(path.join(ICI, 'video', dossier, `${id}.${ext}`))) throw new Error(`capsule manquante : ${dossier}/${id}.${ext}`);
+for (const [id] of [['00-saison'], ...CAPSULES]) for (const dossier of ['capsules', 'capsules-en']) for (const ext of ['mp4', 'jpg', 'vtt']) if (!fs.existsSync(path.join(RACINE, 'video', dossier, `${id}.${ext}`))) throw new Error(`capsule manquante : ${dossier}/${id}.${ext}`);
 const pageCapsules = fs.readFileSync(path.join(ICI, '_capsules.html'), 'utf8').split('{{APP}}').join(APP).split('{{CAPSULES}}').join(blocs);
 if (/\{\{[A-Z_0-9]+\}\}/.test(pageCapsules)) throw new Error('marqueur non remplace (capsules) : ' + pageCapsules.match(/\{\{[A-Z_0-9]+\}\}/)[0]);
-fs.writeFileSync(path.join(ICI, 'capsules.html'), pageCapsules);
-console.log(`v2/capsules.html : ${CAPSULES.length} capsules`);
+fs.writeFileSync(path.join(RACINE, 'capsules.html'), pageCapsules);
+console.log(`capsules.html : ${CAPSULES.length} capsules`);
