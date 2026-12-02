@@ -234,6 +234,11 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 .pied nav a { text-decoration: none; font: 500 14px var(--texte); color: var(--doux); }
 .pied nav a:hover { color: var(--terrain); }
 .pied small { font: 400 12px var(--mono); color: var(--doux); }
+.magasins { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.magasins img { display: block; height: 40px; width: auto; }
+/* Le badge de Google a une marge transparente dans l image : on l agrandit et on la reprend. */
+.magasins img.gp { height: 52px; margin: -6px; }
+.pied .magasins { margin-top: 0; }
 
 /* Telephone et petits ecrans */
 @media (max-width: 960px) {
@@ -498,6 +503,8 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 				<div class="large"><b data-en="Your child's season">La saison de votre enfant</b><span data-en="Positions played, innings, attendance: fair play, in numbers.">Positions jouées, manches, présences : l'équité, en chiffres.</span></div>
 			</div>
 			<p class="bientot" data-en="iOS and Android app: coming soon.">App iOS et Android : bientôt disponible.</p>
+			<!-- Badges officiels SANS lien (Martin, 2 dec. 2026) : l app est approuvee, pas encore publiee. Le lien viendra a la sortie. -->
+			<div class="magasins"><img src="/badges/app-store-fr.svg" data-en-src="/badges/app-store-en.svg" alt="Télécharger dans l’App Store (bientôt)" data-en-alt="Download on the App Store (coming soon)" width="127" height="40"><img class="gp" src="/badges/google-play-fr.png" data-en-src="/badges/google-play-en.png" alt="Disponible sur Google Play (bientôt)" data-en-alt="Get it on Google Play (coming soon)" width="134" height="52"></div>
 		</div>
 		<div class="telephone">{{ECRAN_7}}</div>
 	</div>
@@ -562,6 +569,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 			<a href="/contact.html?lang=fr" data-en-href="/contact.html?lang=en">Contact</a>
 			<a href="/politique-confidentialite.html" data-en-href="/privacy-policy.html" data-en="Privacy policy">Politique de confidentialité</a>
 		</nav>
+		<div class="magasins pied-magasins"><img src="/badges/app-store-fr.svg" data-en-src="/badges/app-store-en.svg" alt="Télécharger dans l’App Store (bientôt)" data-en-alt="Download on the App Store (coming soon)" width="127" height="40"><img class="gp" src="/badges/google-play-fr.png" data-en-src="/badges/google-play-en.png" alt="Disponible sur Google Play (bientôt)" data-en-alt="Get it on Google Play (coming soon)" width="134" height="52"></div>
 		<small>© 2026 BaseballLineup</small>
 	</div>
 </footer>
