@@ -73,9 +73,9 @@ page = page.split('{{TABLEAU_ORDI}}').join(tableau('ordi')).split('{{TABLEAU_TEL
 const SITE = 'https://www.baseballlineup.ca/';
 const META = {
 	fr: { url: SITE, titre: 'BaseballLineup — Lineup équitable pour le baseball mineur', image: SITE + 'og-image.png', locale: 'fr_CA',
-		desc: 'Lineup équitable selon les règles de Baseball Québec, lanceurs, feuilles de match, pratiques et Page Info Parents. Pour les coachs de baseball mineur, 7U à 21U.' },
+		desc: 'Lineup équitable selon les règles de Baseball Québec, lanceurs, feuilles de match, pratiques et app pour les parents. Pour les coachs de baseball mineur, 7U à 21U.' },
 	en: { url: SITE + 'en.html', titre: 'BaseballLineup — Fair lineups for youth baseball', image: SITE + 'og-image-en.png', locale: 'en_CA',
-		desc: 'Fair lineups that follow Baseball Québec rules, pitchers, game sheets, practices and a Parent Info Page. For youth baseball coaches, 7U to 21U.' }
+		desc: 'Fair lineups that follow Baseball Québec rules, pitchers, game sheets, practices and an app for parents. For youth baseball coaches, 7U to 21U.' }
 };
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const decode = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -157,7 +157,7 @@ const CAPSULES = [
 	['05-tracker', 47, 'Le tracker au bâton', 'The batting tracker', 'Notez chaque présence au bâton en deux touches à l’écran. Les stats se calculent toutes seules.', 'Record each plate appearance with two taps on the screen. The stats calculate themselves.', 44],
 	['06-lanceurs', 52, 'Les lanceurs', 'Pitchers', 'Automatique selon les règles, ou votre rotation. Dès le 1er juillet, les plafonds s’ajustent.', 'Automatic according to the rules, or your own rotation. From July 1, the limits adjust.', 49],
 	['07-adversaire', 34, 'La fiche adversaire', 'The opponent report', 'Son bilan, sa forme, ses lanceurs, et ce que vous avez noté contre lui.', 'Their record, their form, their pitchers, and what you noted against them.', 31],
-	['08-parents', 65, 'La Page Info Parents', 'The Parent Info Page', 'Horaire, présences, lineup, stats de leur enfant et messages : tout à une seule place.', 'Schedule, attendance, lineup, their child’s stats and messages: all in one place.', 62],
+	['08-parents', 65, 'Pour les parents', 'For parents', 'Horaire, présences, lineup, stats de leur enfant et messages : tout dans une seule app.', 'Schedule, attendance, lineup, their child’s stats and messages: all in one app.', 62],
 	['09-pratiques', 60, 'Les pratiques', 'Practices', 'Une banque d’exercices, une pratique planifiée en une minute, et le vote des coachs par courriel.', 'A drill bank, a practice planned in a minute, and coaches voting by email.', 56],
 	['10-evaluations', 49, 'Évaluations et fin de saison', 'Evaluations and end of season', 'Quelques secondes par joueur après chaque match, pour bien le placer et le faire progresser.', 'A few seconds per player, after each game, to place them well and help them improve.', 46],
 	['11-series', 26, 'Prêts pour les séries', 'Ready for the playoffs', 'L’éligibilité de chaque joueur, suivie match après match.', 'Each player’s eligibility, tracked game after game.', 26]

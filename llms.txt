@@ -9,7 +9,7 @@ BaseballLineup is a French-language web app for youth baseball coaches in Québe
 - Lineup équitable : positions et manches au banc réparties entre tous les joueurs, absents et réservistes pris en compte, règles de Baseball Québec vérifiées.
 - Lanceurs : limites de manches lancées selon la catégorie, ajustées à partir du 1er juillet, compteur de saison.
 - Jour de match : feuilles imprimables pour l'arbitre et les marqueurs, fiche de l'adversaire, ordre au bâton.
-- Page Info Parents : horaire, présences, lineup, statistiques de l'enfant et messages, sans application à installer.
+- Pour les parents : une seule app (BaseballLineup) ou le lien de l'équipe : horaire, présences, lineup, statistiques de l'enfant, messages et avis sur le téléphone.
 - Pratiques : banque d'exercices, pratique planifiée en une minute, vote des coachs pour le meilleur soir.
 - Tracker au bâton : chaque présence au bâton en deux touches, statistiques calculées automatiquement.
 - Évaluations après chaque match, rapport de fin de saison et éligibilité aux séries.
