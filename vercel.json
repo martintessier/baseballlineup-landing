@@ -17,7 +17,32 @@
   "redirects": [
     {
       "source": "/v2",
-      "destination": "/v2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2/en.html",
+      "destination": "/en.html",
+      "permanent": true
+    },
+    {
+      "source": "/v2/capsules.html",
+      "destination": "/capsules.html",
+      "permanent": true
+    },
+    {
+      "source": "/v2/video/:chemin*",
+      "destination": "/video/:chemin*",
       "permanent": true
     }
   ]
