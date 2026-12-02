@@ -112,11 +112,11 @@ function versAnglais(html) {
 		const [ouv, nom] = m;
 		let attrs = m[2];
 		// Attributs doubles (lien, video, sous-titres) : la valeur anglaise en place, la francaise gardee.
-		attrs = attrs.replace(/\sdata-en-(href|poster|aria-label|src)="([^"]*)"/g, (x, a, v) => {
+		attrs = attrs.replace(/\sdata-en-(href|poster|aria-label|src|alt)="([^"]*)"/g, (x, a, v) => {
 			const orig = (attrs.match(new RegExp(`\\s${a}="([^"]*)"`)) || [])[1];
 			return orig === undefined ? x : ` data-fr-${a}="${orig}"` + x;
 		});
-		for (const a of ['href', 'poster', 'aria-label', 'src']) {
+		for (const a of ['href', 'poster', 'aria-label', 'src', 'alt']) {
 			const en = (attrs.match(new RegExp(`\\sdata-en-${a}="([^"]*)"`)) || [])[1];
 			if (en !== undefined) attrs = attrs.replace(new RegExp(`(\\s)${a}="[^"]*"`), `$1${a}="${en}"`);
 		}
