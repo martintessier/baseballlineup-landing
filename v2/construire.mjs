@@ -196,7 +196,7 @@ console.log(`capsules.html : ${CAPSULES.length} capsules`);
 		const faq = p.faq.map(([q, r]) => `			<details><summary>${q}</summary><p>${r}</p></details>`).join('\n');
 		const url = SITE + p.fichier;
 		const jsonld = JSON.stringify([
-			{ '@context': 'https://schema.org', '@type': 'Article', headline: p.titreCourt, description: p.description, inLanguage: p.lang, dateModified: '2026-12-03', datePublished: '2026-12-03', mainEntityOfPage: url, image: SITE + p.image, author: { '@type': 'Organization', name: 'BaseballLineup', url: SITE }, publisher: { '@type': 'Organization', name: 'BaseballLineup', url: SITE } },
+			{ '@context': 'https://schema.org', '@type': 'Article', headline: p.titreCourt, description: p.description, inLanguage: p.lang, dateModified: '2026-12-03', datePublished: '2026-12-03', mainEntityOfPage: url, image: SITE + p.image, author: { '@type': 'Organization', name: 'BaseballLineup', url: SITE }, about: { '@type': 'SportsOrganization', name: 'Baseball Québec' }, citation: 'Règlements de Baseball Québec 2026, art. 103.14, 105.3.4, 105.4.1, 107.10', publisher: { '@type': 'Organization', name: 'BaseballLineup', url: SITE } },
 			{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: p.lang, mainEntity: p.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) }
 		]).replace(/</g, '\u003c');
 		const v = {
