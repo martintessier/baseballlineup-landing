@@ -180,35 +180,3 @@ if (/\{\{[A-Z_0-9]+\}\}/.test(pageCapsules)) throw new Error('marqueur non rempl
 fs.writeFileSync(path.join(RACINE, 'capsules.html'), pageCapsules);
 console.log(`capsules.html : ${CAPSULES.length} capsules`);
 
-// Page de contenu « Temps de jeu équitable » (3 déc. 2026), FR et EN : temps-de-jeu.mjs + _temps-de-jeu.html.
-// Le tableau du banc vient du MÊME match que l'accueil (JOUEURS, sortie du vrai moteur) : rien d'inventé.
-{
-	const { PAGES } = await import('./temps-de-jeu.mjs');
-	const gabarit = fs.readFileSync(path.join(ICI, '_temps-de-jeu.html'), 'utf8');
-	const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-	const auBanc = [0, 1, 2, 3, 4, 5].map((m) => JOUEURS.filter((j) => j[2][m] === 'banc'));
-	const vus = new Set(auBanc.flat().map((j) => j[0]));
-	if (vus.size !== auBanc.flat().length) throw new Error('exemple du banc : un joueur y passe deux fois');
-	for (const [langue, p] of Object.entries(PAGES)) {
-		const tableau = `		<table class="banc"><thead><tr><th>${p.banc.manche}</th><th>${p.banc.ligne}</th></tr></thead><tbody>` +
-			auBanc.map((js, m) => `<tr><th>${p.banc.manche} ${m + 1}</th><td>${js.map((j) => `<b>${j[0]}</b>`).join(' ')}</td></tr>`).join('') + `</tbody></table>\n` +
-			`		<p class="legende">${p.banc.resume}</p>`;
-		const faq = p.faq.map(([q, r]) => `			<details><summary>${q}</summary><p>${r}</p></details>`).join('\n');
-		const url = SITE + p.fichier;
-		const jsonld = JSON.stringify([
-			{ '@context': 'https://schema.org', '@type': 'Article', headline: p.titreCourt, description: p.description, inLanguage: p.lang, dateModified: '2026-12-03', datePublished: '2026-12-03', mainEntityOfPage: url, image: SITE + p.image, author: { '@type': 'Organization', name: 'BaseballLineup', url: SITE }, about: { '@type': 'SportsOrganization', name: 'Baseball Québec' }, citation: 'Règlements de Baseball Québec 2026, art. 103.14, 105.3.4, 105.4.1, 107.10', publisher: { '@type': 'Organization', name: 'BaseballLineup', url: SITE } },
-			{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: p.lang, mainEntity: p.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) }
-		]).replace(/</g, '\u003c');
-		const v = {
-			LANG: langue, TITRE: echapper(p.titre), DESCRIPTION: echapper(p.description), URL: url, IMAGE: SITE + p.image, LOCALE: p.locale, JSONLD: jsonld,
-			ACCUEIL: p.accueil, NAV: p.nav, PIED: p.pied, AUTRE_URL: p.autre.url, AUTRE_LANG: p.autre.lang, AUTRE_LIBELLE: p.autre.libelle, AUTRE_CODE: p.autre.code,
-			CONNEXION: p.connexion, ARTICLE: p.article(tableau).split('{{FAQ}}').join(faq)
-		};
-		let html = gabarit;
-		for (const [k, val] of Object.entries(v)) html = html.split(`{{${k}}}`).join(val);
-		html = html.split('{{APP}}').join(APP);
-		if (/\{\{[A-Z_0-9]+\}\}/.test(html)) throw new Error(`marqueur non remplace (${p.fichier}) : ` + html.match(/\{\{[A-Z_0-9]+\}\}/)[0]);
-		fs.writeFileSync(path.join(RACINE, p.fichier), html);
-		console.log(`${p.fichier} : ${Math.round(html.length / 1024)} Ko`);
-	}
-}
