@@ -1,3 +1,7 @@
 # Jamais envoye a Vercel (25 nov. 2026)
 .env
 .env.*
+
+# Sources de la vitrine (gabarits, ecrans, scripts) : seules les pages construites a la racine sont publiees (3 dec. 2026)
+v2/
+video/anglais.mjs

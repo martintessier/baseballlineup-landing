@@ -72,9 +72,9 @@ page = page.split('{{TABLEAU_ORDI}}').join(tableau('ordi')).split('{{TABLEAU_TEL
 // Referencement : une page par langue (index.html, en.html), memes adresses qu'apres la bascule a la racine.
 const SITE = 'https://www.baseballlineup.ca/';
 const META = {
-	fr: { url: SITE, titre: 'BaseballLineup — Lineup équitable pour le baseball mineur', image: SITE + 'og-image.png', locale: 'fr_CA',
+	fr: { url: SITE, titre: 'Lineup équitable pour le baseball mineur au Québec | BaseballLineup', image: SITE + 'og-image.png', locale: 'fr_CA',
 		desc: 'Lineup équitable selon les règles de Baseball Québec, lanceurs, feuilles de match, pratiques et app pour les parents. Pour les coachs de baseball mineur, 7U à 21U.' },
-	en: { url: SITE + 'en.html', titre: 'BaseballLineup — Fair lineups for youth baseball', image: SITE + 'og-image-en.png', locale: 'en_CA',
+	en: { url: SITE + 'en.html', titre: 'Fair lineups for youth baseball in Québec | BaseballLineup', image: SITE + 'og-image-en.png', locale: 'en_CA',
 		desc: 'Fair lineups that follow Baseball Québec rules, pitchers, game sheets, practices and an app for parents. For youth baseball coaches, 7U to 21U.' }
 };
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');

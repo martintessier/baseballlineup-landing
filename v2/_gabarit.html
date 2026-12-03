@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{TETE}}
 <meta name="theme-color" content="#2e5647">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e5647'/%3E%3Crect x='11' y='11' width='10' height='10' rx='1.5' fill='%23fff' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,7 +48,7 @@ section { padding: 112px 0; }
 .connexion:hover { border-color: var(--terrain); }
 
 .entete-droite { display: flex; align-items: center; gap: 10px; }
-.langue { min-height: 36px; padding: 0 10px; border: 1px solid var(--trait); border-radius: 8px; background: transparent; font: 600 12px var(--mono); color: var(--doux); cursor: pointer; }
+.langue { display: inline-flex; align-items: center; text-decoration: none; min-height: 36px; padding: 0 10px; border: 1px solid var(--trait); border-radius: 8px; background: transparent; font: 600 12px var(--mono); color: var(--doux); cursor: pointer; }
 .langue:hover { border-color: var(--terrain); color: var(--terrain); }
 .note-en { margin: 14px 0 0; font-size: 13.5px; color: var(--doux); }
 
@@ -67,6 +69,9 @@ h1 { font-weight: 700; font-size: 76px; line-height: 1; letter-spacing: -.035em;
 h1 em { font-style: normal; color: var(--terrain); display: block; }
 h2 { font-weight: 700; font-size: 44px; line-height: 1.08; letter-spacing: -.025em; }
 h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em; }
+.rassure { margin: 14px 0 0; font: 600 14px var(--titre); color: var(--terrain); letter-spacing: .01em; }
+.bloc-fin .rassure { margin-top: 14px; font-size: 14px; color: #cfe0d6; }
+.entete-creer { min-height: 46px; padding: 0 18px; font-size: 14.5px; }
 .chapeau { font-size: 20px; line-height: 1.55; color: var(--doux); margin: 26px 0 0; max-width: 560px; }
 .intro { font-size: 18px; line-height: 1.55; color: var(--doux); margin: 20px 0 0; max-width: 560px; }
 
@@ -247,6 +252,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 	.entete .contenu { height: 60px; }
 	.nav { display: none; }
 	.connexion { min-height: auto; padding: 0; border: 0; background: none; color: var(--terrain); font-size: 13px; }
+	.entete-creer { display: none; }
 	h1 { font-size: 44px; letter-spacing: -.035em; }
 	h2 { font-size: 30px; }
 	h3 { font-size: 26px; }
@@ -303,7 +309,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 			<a href="#parents">Parents</a>
 			<a href="#questions" data-en="FAQ">Questions</a>
 		</nav>
-		<div class="entete-droite"><button class="langue" id="langue" type="button" aria-label="English version">EN</button><a class="connexion" href="{{APP}}/connexion" data-en="Sign in">Se connecter</a></div>
+		<div class="entete-droite"><a class="langue" id="langue" href="en.html" data-en-href="./" aria-label="English version">EN</a><a class="connexion" href="{{APP}}/connexion" data-en="Sign in">Se connecter</a><a class="btn principal entete-creer" href="{{APP}}/connexion?creer" data-en="Create my team">Créer mon équipe</a></div>
 	</div>
 </header>
 
@@ -318,6 +324,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 			<div class="boutons">
 				<a class="btn principal" href="{{APP}}/connexion?creer" data-en="Create my team →">Créer mon équipe →</a>
 			</div>
+			<p class="rassure" data-en="Free · Ready in 2 minutes">Gratuit · Prêt en 2 minutes</p>
 			<p class="note-en" data-seulement-en hidden>The app is currently in French — English is coming soon.</p>
 		</div>
 		<!-- La vue « Positions × manches » de l'ecran Alignement de l'app, sur ordinateur et sur telephone. -->
@@ -389,7 +396,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 		<div class="outil">
 			<div class="texte">
 				<p class="surtitre">01 · Lineup</p>
-				<h3 data-en="A fair lineup, ready in one tap">Un lineup équitable, prêt en un clic</h3>
+				<h3 data-en="A fair lineup, ready in a few clicks">Un lineup équitable, prêt en quelques clics</h3>
 				<p data-en="The lineup is built from your player evaluations and the positions they should avoid.">Le lineup se construit à partir de l'évaluation de vos joueurs et de leurs positions à éviter.</p>
 				<ul><li data-en="Innings shared fairly among all players">Manches réparties équitablement entre tous les joueurs</li><li data-en="Follows Baseball Québec rules: innings pitched and pitcher rest">Respecte les règles de Baseball Québec : manches lancées et repos des lanceurs</li><li data-en="Adjust it with a single tap">Modifiable d'un simple toucher</li></ul>
 			</div>
@@ -543,9 +550,9 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 			<h2 data-en="Frequently asked questions">Questions fréquentes</h2>
 		</div>
 		<div>
-			<details><summary data-en="Does it work with my league?<span>+</span>">Ma ligue est-elle compatible ?<span>+</span></summary><p data-en="If your league publishes its schedule online, you can import it when you create your team: games, tournaments and playoffs. Otherwise, you add your games yourself in a few minutes.">Si votre ligue publie son calendrier en ligne, vous pouvez l'importer en créant votre équipe : matchs, tournois et séries. Sinon, vous ajoutez vos matchs vous-même, en quelques minutes.</p></details>
+			<details><summary data-en="Does it work for my category?<span>+</span>">Ça marche pour ma catégorie ?<span>+</span></summary><p data-en="Yes, from 7U to 21U, A and B. Each category's innings, positions and pitching rules are already set. You add your games in a few minutes.">Oui, de 7U à 21U, en A et en B. Les manches, les positions et les règles des lanceurs de chaque catégorie sont déjà réglées. Vous ajoutez vos matchs en quelques minutes.</p></details>
 			<details><summary data-en="Can my assistant coaches use it?<span>+</span>">Mes adjoints peuvent-ils y accéder ?<span>+</span></summary><p data-en="Yes. Invite them by email: each one gets their own access, on their own phone. An assistant who doesn't want to use the app can still be listed on the game sheet.">Oui. Invitez-les par courriel : chacun a son propre accès, sur son téléphone. Un adjoint qui ne veut pas utiliser l'application peut quand même figurer sur la feuille de match.</p></details>
-			<details><summary data-en="Do parents need to install an app?<span>+</span>">Les parents doivent-ils installer une application ?<span>+</span></summary><p data-en="It’s not required. The BaseballLineup app for iPhone and Android gives them notifications and one-tap access. Otherwise, the team link opens in their browser, with the team password. No account to create either way.">Ce n’est pas obligatoire. L’app BaseballLineup pour iPhone et Android leur donne les avis et l’accès en un toucher. Sinon, le lien de l’équipe s’ouvre dans le navigateur, avec le mot de passe. Aucun compte à créer dans les deux cas.</p></details>
+			<details><summary data-en="Do parents need to install an app?<span>+</span>">Les parents doivent-ils installer une application ?<span>+</span></summary><p data-en="It’s not required. The BaseballLineup app for iPhone and Android (coming soon) gives them notifications and one-tap access. Otherwise, the team link opens in their browser, with the team password. No account to create either way.">Ce n’est pas obligatoire. L’app BaseballLineup pour iPhone et Android (bientôt disponible) leur donne les avis et l’accès en un toucher. Sinon, le lien de l’équipe s’ouvre dans le navigateur, avec le mot de passe. Aucun compte à créer dans les deux cas.</p></details>
 			<details><summary data-en="Where is my data stored?<span>+</span>">Où sont mes données ?<span>+</span></summary><p data-en="Your team's data is visible only to your coaches. Other families only see your child's first name and initial, and the team chat is deleted 30 days after the end of the season. The data is securely hosted in Canada (Montréal).">Les données de votre équipe ne sont visibles que par vos entraîneurs. Les autres familles ne voient que le prénom et l'initiale de votre enfant, et le chat d'équipe est effacé 30 jours après la fin de la saison. Les données sont hébergées de façon sécurisée au Canada (Montréal).</p></details>
 		</div>
 	</div>
@@ -558,6 +565,7 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 			<h2 data-en="Your next season starts here.">Votre prochaine saison commence ici.</h2>
 			<p data-en="Create your team tonight. Your first lineup will be ready for the next game.">Créez votre équipe ce soir. Votre premier lineup sera prêt pour le prochain match.</p>
 			<a class="btn" href="{{APP}}/connexion?creer" data-en="Create my team →">Créer mon équipe →</a>
+			<p class="rassure" data-en="Free · Ready in 2 minutes">Gratuit · Prêt en 2 minutes</p>
 		</div>
 	</div>
 </section>
@@ -635,7 +643,8 @@ h3 { font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -.02em
 	if (page === 'fr' && (param === 'en' || (!param && choix === 'en'))) { aller('en'); return; }
 	if (page === 'en' && param === 'fr') { aller('fr'); return; }
 	if (page === 'en') appliquer('en');
-	bouton.addEventListener('click', function () {
+	bouton.addEventListener('click', function (ev) {
+		ev.preventDefault();
 		var l = page === 'en' ? 'fr' : 'en';
 		try { localStorage.setItem('blu-langue', l); } catch (e) {}
 		location.href = (l === 'en' ? 'en.html' : './') + location.hash;
