@@ -47,7 +47,7 @@ export const PAGES = {
 ${tableau}
 
 		<h2>Qui vérifie, et ce qui arrive sinon</h2>
-		<p>À chaque manche, l’entraîneur-chef annonce au marqueur les joueurs qui vont au banc, et le marqueur les inscrit sur la feuille de partie. Oublier de les annoncer n’entraîne pas de sanction. Si l’équité n’est pas respectée, le marqueur avise l’arbitre :</p>
+		<p>À chaque manche, l’entraîneur-chef annonce au marqueur les joueurs qui vont au banc, et le marqueur les inscrit sur la feuille de partie. Si l’équité n’est pas respectée, le marqueur avise l’arbitre :</p>
 		<ul>
 			<li><b>Première fois :</b> l’arbitre arrête le jeu et demande à l’entraîneur-chef de corriger la situation tout de suite, et l’avertit qu’une deuxième intervention mènera à son expulsion.</li>
 			<li><b>Deuxième fois :</b> l’entraîneur-chef doit corriger la situation, et il est expulsé de la partie.</li>
@@ -119,7 +119,7 @@ ${tableau}
 ${tableau}
 
 		<h2>Who checks, and what happens otherwise</h2>
-		<p>Every inning, the head coach tells the scorekeeper which players are on the bench, and the scorekeeper writes them on the game sheet. Forgetting to announce them does not lead to a sanction. If the fair playing time rule is not followed, the scorekeeper tells the umpire:</p>
+		<p>Every inning, the head coach tells the scorekeeper which players are on the bench, and the scorekeeper writes them on the game sheet. If the fair playing time rule is not followed, the scorekeeper tells the umpire:</p>
 		<ul>
 			<li><b>First time:</b> the umpire stops play and asks the head coach to fix the situation right away, and warns that a second intervention will lead to ejection.</li>
 			<li><b>Second time:</b> the head coach must fix the situation and is ejected from the game.</li>
