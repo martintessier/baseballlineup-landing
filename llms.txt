@@ -20,6 +20,7 @@ BaseballLineup is a French-language web app for youth baseball coaches in Québe
 - [Site](https://www.baseballlineup.ca/)
 - [Site in English](https://www.baseballlineup.ca/en.html)
 - [Capsules vidéo / video capsules](https://www.baseballlineup.ca/capsules.html)
+- [Temps de jeu équitable : la règle de Baseball Québec](https://www.baseballlineup.ca/temps-de-jeu-equitable.html) / [Fair playing time: the Baseball Québec rule](https://www.baseballlineup.ca/fair-playing-time.html)
 - [Application](https://app.baseballlineup.ca/)
 - [Contact](https://www.baseballlineup.ca/contact.html)
 - [Politique de confidentialité](https://www.baseballlineup.ca/politique-confidentialite.html)
