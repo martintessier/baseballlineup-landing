@@ -20,7 +20,6 @@ BaseballLineup is a French-language web app for youth baseball coaches in Québe
 - [Site](https://www.baseballlineup.ca/)
 - [Site in English](https://www.baseballlineup.ca/en.html)
 - [Capsules vidéo / video capsules](https://www.baseballlineup.ca/capsules.html)
-- [Temps de jeu équitable : la règle de Baseball Québec](https://www.baseballlineup.ca/temps-de-jeu-equitable.html) / [Fair playing time: the Baseball Québec rule](https://www.baseballlineup.ca/fair-playing-time.html) : la règle d’équité de jeu de Baseball Québec (règlements 2026, art. 103.14, 105.3.4, 105.4.1) : tous les joueurs frappent ; aucun joueur ne passe deux manches de suite au banc ni n’y retourne avant que tous y soient passés ; exceptions : blessure, balle à la tête, lanceur au monticule (11U et plus). Au 13U AA, l’ordre des frappeurs seulement (art. 107.10) ; pas de règle d’équité au 15U, 18U et 21U AA.
 - [Application](https://app.baseballlineup.ca/)
 - [Contact](https://www.baseballlineup.ca/contact.html)
 - [Politique de confidentialité](https://www.baseballlineup.ca/politique-confidentialite.html)
