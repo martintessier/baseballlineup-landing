@@ -73,8 +73,10 @@ page = page.split('{{TABLEAU_ORDI}}').join(tableau('ordi')).split('{{TABLEAU_TEL
 const SITE = 'https://www.baseballlineup.ca/';
 const META = {
 	fr: { url: SITE, titre: 'Lineup équitable pour le baseball mineur au Québec | BaseballLineup', image: SITE + 'og-image.png', locale: 'fr_CA',
+		alt: 'BaseballLineup : moins de gestion, plus de baseball. Lineup équitable, règles de Baseball Québec, 7U à 21U.',
 		desc: 'Lineup équitable selon les règles de Baseball Québec, lanceurs, feuilles de match, pratiques et app pour les parents. Pour les coachs de baseball mineur, 7U à 21U.' },
 	en: { url: SITE + 'en.html', titre: 'Fair lineups for youth baseball in Québec | BaseballLineup', image: SITE + 'og-image-en.png', locale: 'en_CA',
+		alt: 'BaseballLineup: less paperwork, more baseball. Fair lineups, Baseball Québec rules, 7U to 21U.',
 		desc: 'Fair lineups that follow Baseball Québec rules, pitchers, game sheets, practices and an app for parents. For youth baseball coaches, 7U to 21U.' }
 };
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -97,8 +99,8 @@ const tete = (l) => {
 		`<meta property="og:title" content="${attr(m.titre)}">`, `<meta property="og:description" content="${attr(m.desc)}">`,
 		`<meta property="og:type" content="website">`, `<meta property="og:url" content="${m.url}">`, `<meta property="og:site_name" content="BaseballLineup">`,
 		`<meta property="og:locale" content="${m.locale}">`, `<meta property="og:image" content="${m.image}">`,
-		`<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
-		`<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${m.image}">`,
+		`<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`, `<meta property="og:image:alt" content="${attr(m.alt)}">`,
+		`<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${m.image}">`, `<meta name="twitter:image:alt" content="${attr(m.alt)}">`,
 		`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, () => String.fromCharCode(92) + 'u003c')}</script>`].join('\n');
 };
 page = page.split('{{TITRE_FR}}').join(META.fr.titre.replace(/'/g, "\\'")).split('{{TITRE_EN}}').join(META.en.titre.replace(/'/g, "\\'"));
