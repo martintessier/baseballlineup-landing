@@ -90,7 +90,7 @@ const tete = (l) => {
 	const ld = [
 		{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'BaseballLineup', url: m.url, image: m.image, description: m.desc,
 			applicationCategory: 'SportsApplication', operatingSystem: 'Web', inLanguage: l === 'en' ? 'en-CA' : 'fr-CA',
-			offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' }, publisher: { '@type': 'Organization', name: 'BaseballLineup', url: SITE } },
+			offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' }, publisher: { '@type': 'Organization', name: 'BaseballLineup', url: SITE, sameAs: ['https://www.youtube.com/@baseballlineup-ca'] } },
 		{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq(l) }
 	];
 	return [`<title>${m.titre}</title>`, `<meta name="description" content="${attr(m.desc)}">`,
