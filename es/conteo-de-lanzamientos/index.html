@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de lanzamientos de béisbol juvenil | BaseballLineup</title>
+<meta name="description" content="Calculadora gratuita de lanzamientos de béisbol juvenil: límites diarios y días de descanso de Little League, PONY, Cal Ripken, Babe Ruth y más.">
+<link rel="canonical" href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/">
+<link rel="alternate" hreflang="es" href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/">
+<link rel="alternate" hreflang="en" href="https://www.baseballlineup.ca/pitch-count/">
+<link rel="alternate" hreflang="x-default" href="https://www.baseballlineup.ca/pitch-count/">
+<meta property="og:title" content="Calculadora de lanzamientos de béisbol juvenil">
+<meta property="og:description" content="Calculadora gratuita de lanzamientos de béisbol juvenil: límites diarios y días de descanso de Little League, PONY, Cal Ripken, Babe Ruth y más.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/">
+<meta property="og:site_name" content="BaseballLineup">
+<meta property="og:locale" content="es_US">
+<meta property="og:image" content="https://www.baseballlineup.ca/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2e5647">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Calculadora de lanzamientos de béisbol juvenil","url":"https://www.baseballlineup.ca/es/conteo-de-lanzamientos/","inLanguage":"es"}</script>
+<style>
+:root { --fond: #f2f2ee; --blanc: #fff; --encre: #14171a; --doux: #5c655f; --pale: #939b95; --trait: #d5d9d3; --terrain: #2e5647; --terrain-fonce: #234234; --ocre: #a1553d; --carte-tinte: #f6faf7; --vert-pale: #e3eee8; --ocre-pale: #f6e9e3;
+	--titre: 'Space Grotesk', system-ui, sans-serif; --texte: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'Space Mono', ui-monospace, monospace; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 16px/1.6 var(--texte); }
+a { color: inherit; }
+.contenu { width: min(1080px, 100% - 32px); margin: 0 auto; }
+.etroit { width: min(760px, 100% - 32px); margin: 0 auto; }
+.entete { position: sticky; top: 0; z-index: 20; background: rgba(242, 242, 238, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--trait); }
+.entete .contenu { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 16px var(--titre); letter-spacing: -.01em; }
+.logo { width: 30px; height: 30px; border-radius: 8px; background: var(--terrain); display: grid; place-items: center; flex: 0 0 auto; }
+.logo i { width: 11px; height: 11px; background: #fff; border-radius: 2px; transform: rotate(45deg); }
+.entete nav { display: flex; align-items: center; gap: 10px; }
+.entete nav a { text-decoration: none; font: 500 14.5px var(--texte); }
+.langue { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border: 1px solid var(--trait); border-radius: 8px; font: 600 12px var(--mono) !important; color: var(--doux); }
+.fil { font: 500 13px var(--mono); color: var(--doux); margin: 28px 0 0; }
+.fil a { text-decoration: none; color: var(--terrain); }
+h1 { font: 700 clamp(30px, 6vw, 46px)/1.08 var(--titre); letter-spacing: -.025em; margin: 10px 0 14px; text-wrap: balance; }
+h2 { font: 700 clamp(22px, 4vw, 28px)/1.2 var(--titre); letter-spacing: -.015em; margin: 56px 0 14px; }
+h3 { font: 700 19px/1.3 var(--titre); margin: 28px 0 10px; }
+h4 { font: 600 15.5px/1.3 var(--titre); margin: 22px 0 8px; }
+.intro { font-size: 18px; color: var(--doux); margin: 0 0 28px; max-width: 62ch; }
+.aussi { font: 500 14px var(--mono); color: var(--doux); margin: 0; }
+.calc { background: var(--blanc); border: 1px solid var(--trait); border-radius: 18px; padding: 20px; box-shadow: 0 1px 0 rgba(20,23,26,.03); }
+.champs { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 16px; }
+.champs label { display: grid; gap: 6px; font: 600 13.5px var(--titre); }
+select, input { font: 500 16px var(--texte); color: var(--encre); background: var(--blanc); border: 1px solid var(--trait); border-radius: 10px; min-height: 46px; padding: 0 12px; }
+select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid rgba(46,86,71,.35); outline-offset: 2px; }
+.segment { display: inline-flex; border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; }
+.segment button { font: 600 14px var(--titre); border: 0; background: var(--blanc); color: var(--doux); min-height: 44px; padding: 0 14px; cursor: pointer; }
+.segment button[aria-pressed="true"] { background: var(--terrain); color: #fff; }
+table.jours { width: 100%; border-collapse: collapse; }
+table.jours th { text-align: left; font: 600 12.5px var(--mono); color: var(--doux); text-transform: uppercase; letter-spacing: .04em; padding: 0 0 6px; }
+table.jours td { padding: 4px 0; border-top: 1px solid #eceee9; vertical-align: middle; }
+table.jours td:first-child { font-size: 15px; padding-right: 10px; }
+table.jours td + td { width: 110px; padding-left: 8px; }
+table.jours input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.resultat { margin-top: 18px; border-radius: 14px; padding: 16px 18px; }
+.resultat.oui { background: var(--vert-pale); }
+.resultat.non { background: var(--ocre-pale); }
+.resultat strong { display: block; font: 700 21px/1.25 var(--titre); }
+.resultat.oui strong { color: var(--terrain-fonce); }
+.resultat.non strong { color: #7a3c28; }
+.resultat p { margin: 4px 0 0; }
+.siauj { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--doux); }
+.siauj li { padding: 3px 0; font-variant-numeric: tabular-nums; }
+.siauj-titre { font: 600 13.5px var(--titre); color: var(--encre); margin: 16px 0 0; }
+.local { font-size: 13px; color: var(--pale); margin: 14px 0 0; }
+.defile { overflow-x: auto; }
+table.regles { border-collapse: collapse; min-width: 100%; background: var(--blanc); border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; font-variant-numeric: tabular-nums; }
+table.regles th, table.regles td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #eceee9; }
+table.regles th { font: 600 12.5px var(--mono); color: var(--doux); text-transform: uppercase; letter-spacing: .04em; background: var(--carte-tinte); }
+table.regles tr:last-child td { border-bottom: 0; }
+.notes { padding-left: 20px; margin: 0; }
+.notes li { margin: 4px 0; }
+.ages { color: var(--doux); font-size: 14px; }
+.prudence { background: var(--ocre-pale); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+.source { font-size: 14px; color: var(--doux); }
+.cta { margin: 56px 0 0; background: var(--terrain); color: #fff; border-radius: 18px; padding: 26px 22px; }
+.cta h2 { margin: 0 0 8px; color: #fff; }
+.cta p { margin: 0 0 18px; color: #dfe9e3; max-width: 60ch; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 12px; background: #fff; color: var(--terrain-fonce); font: 600 16px var(--titre); text-decoration: none; }
+.ligues { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 0; }
+.ligues a { display: block; height: 100%; text-decoration: none; background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; padding: 16px; }
+.ligues a:hover { border-color: var(--terrain); }
+.ligues b { display: block; font: 700 17px var(--titre); }
+.ligues span { font-size: 14px; color: var(--doux); }
+details { border-top: 1px solid var(--trait); padding: 12px 0; }
+summary { font: 600 16px var(--titre); cursor: pointer; }
+details p { margin: 8px 0 0; color: var(--doux); }
+.pied { margin-top: 64px; border-top: 1px solid var(--trait); padding: 26px 0 40px; font-size: 14px; color: var(--doux); }
+.pied .contenu { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+/* Ordinateur : la réponse à droite des cases, toujours visible pendant qu'on tape. */
+@media (min-width: 820px) {
+	.calc { display: grid; grid-template-columns: minmax(0, 1fr) 290px; column-gap: 28px; align-items: start; }
+	.calc .champs, .calc table.jours { grid-column: 1; }
+	.calc .cote { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 84px; }
+	.calc .cote .resultat { margin-top: 0; }
+}
+@media (max-width: 520px) { .calc { padding: 16px; } .entete nav .masque { display: none; } table.jours td + td { width: 92px; } }
+</style>
+</head>
+<body>
+<header class="entete">
+	<div class="contenu">
+		<a class="marque" href="https://www.baseballlineup.ca/en.html"><span class="logo"><i></i></span>BaseballLineup</a>
+		<nav aria-label="Conteo de lanzamientos"><a class="masque" href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/">Conteo de lanzamientos</a><a class="langue" href="https://www.baseballlineup.ca/pitch-count/" hreflang="en" lang="en">EN</a></nav>
+	</div>
+</header>
+<main class="etroit">
+<p class="fil">Conteo de lanzamientos</p>
+<h1>Calculadora de lanzamientos</h1>
+<p class="intro">Anota los lanzamientos de tu lanzador esta semana y ve al instante si puede lanzar hoy, cuántos lanzamientos le quedan y cuándo puede volver a lanzar. Reglas de Little League, PONY, Cal Ripken y Babe Ruth, Diamond Youth, Pitch Smart y Baseball Canada.</p>
+<h2>Elige tu liga</h2>
+<ul class="ligues"><li><a href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/little-league.html"><b>Little League</b><span>8 a 16 años · 50–95 lanzamientos por día</span></a></li><li><a href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/pony.html"><b>PONY Baseball</b><span>9 a 21 años · 75–120 lanzamientos por día</span></a></li><li><a href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/cal-ripken-babe-ruth.html"><b>Cal Ripken &amp; Babe Ruth</b><span>9 a 18 años · 75–105 lanzamientos por día</span></a></li><li><a href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/diamond-youth.html"><b>Diamond Youth Baseball</b><span>antes Dixie Youth</span><br><span>9 a 12 años · 75–85 lanzamientos por día</span></a></li><li><a href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/pitch-smart.html"><b>Pitch Smart</b><span>guía de MLB y USA Baseball, para ligas no listadas</span><br><span>9 a 21 años · 75–120 lanzamientos por día</span></a></li><li><a href="https://www.baseballlineup.ca/es/conteo-de-lanzamientos/baseball-canada.html"><b>Baseball Canada</b><span>10 a 21 años · 75–115 lanzamientos por día</span></a></li></ul>
+<section class="cta"><h2>¿Diriges un equipo?</h2><p>BaseballLineup lleva el conteo y los días de descanso de cada lanzador de tu equipo, arma alineaciones justas y te dice quién puede lanzar antes de cada juego. Gratis para la temporada 2027.</p><a class="btn" href="https://www.baseballlineup.ca/en.html">Conoce BaseballLineup</a></section>
+</main>
+<footer class="pied">
+	<div class="contenu">
+		<a class="marque" href="https://www.baseballlineup.ca/en.html"><span class="logo"><i></i></span>BaseballLineup</a>
+		<span><a href="/contact.html?lang=en">Contact</a> · <a href="/privacy-policy.html">Privacy</a></span>
+		<small>© 2026 BaseballLineup</small>
+	</div>
+</footer>
+
+</body>
+</html>
