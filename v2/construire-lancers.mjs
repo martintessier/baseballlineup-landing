@@ -407,6 +407,7 @@ function gabarit(lg, { titre, desc, chemin, autreChemin, corps, jsonld, script =
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 <style>${STYLE}</style>
+<!-- Cloudflare Web Analytics (sans témoin, totaux seulement) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "67f70aa0179446b3ba7a1f5b3218ba72"}'></script>
 </head>
 <body>
 <header class="entete">
